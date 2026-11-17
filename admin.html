@@ -167,8 +167,9 @@
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(10px);
     }
-    header h1 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
-    header span { font-size: 0.75rem; color: var(--text-dim); background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 0.25rem 0.75rem; }
+    header h1 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; }
+    .admin-header-content, .film-header-meta:not([hidden]) { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    #filmCountLabel { font-size: 0.75rem; color: var(--text-dim); background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 0.25rem 0.65rem; }
 
     /* ── TABS ── */
     .tabs {
@@ -226,7 +227,7 @@
     tbody tr.row-drop-target { outline: 1px dashed #666; outline-offset: -2px; }
     .td-drag { width: 28px; color: var(--text-dim); text-align: center; user-select: none; }
     .drag-handle { font-size: 1rem; line-height: 1; display: inline-block; opacity: 0.65; }
-    .reorder-hint { font-size: 0.75rem; color: var(--text-dim); margin-left: 0.5rem; }
+    .reorder-hint { font-size: 0.75rem; color: var(--text-dim); }
 
     .td-thumb img { width: 88px; height: 50px; object-fit: cover; border-radius: 4px; display: block; background: var(--surface2); }
     .td-title strong { display: block; font-weight: 500; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -293,17 +294,20 @@
 
     /* ── SUBMISSION DETAIL ── */
     .sub-detail { font-size: 0.78rem; color: var(--text-dim); max-width: 280px; }
-    #panelSubmissions .table-wrap { overflow-x: hidden; }
+    #panelSubmissions { max-width: 92rem; }
+    #panelSubmissions .toolbar { padding: 0; border: 0; background: none; }
+    #panelSubmissions .search-input { width: min(100%, 20rem); }
     #subsTable { table-layout: fixed; width: 100%; min-width: 0; }
-    #subsTable th, #subsTable td { overflow-wrap: normal; word-break: normal; }
-    #subsTable th:nth-child(1) { width: 96px; }
-    #subsTable th:nth-child(2) { width: 24%; }
-    #subsTable th:nth-child(3) { width: 105px; }
-    #subsTable th:nth-child(4) { width: 86px; }
-    #subsTable th:nth-child(5) { width: auto; }
-    #subsTable th:nth-child(6) { width: 96px; }
-    #subsTable th:nth-child(7) { width: 136px; }
-    #subsTable .td-thumb img { width: 72px; height: 41px; }
+    #subsTable th:nth-child(1) { width: 5.5rem; }
+    #subsTable th:nth-child(2) { width: 23%; }
+    #subsTable th:nth-child(3) { width: 8.25rem; }
+    #subsTable th:nth-child(4) { width: 5.25rem; }
+    #subsTable th:nth-child(6) { width: 7.5rem; }
+    #subsTable th:nth-child(7) { width: 11.5rem; }
+    #subsTable .td-thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    #subsTable .td-genre .badge, #subsTable .sub-logline { overflow-wrap: anywhere; }
+    #subsTable .td-runtime, #subsTable .td-date { white-space: nowrap; }
+    #subsTable .td-runtime { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
     #subsTable .td-title strong { max-width: 100%; }
     #subsTable .td-title small {
       display: block;
@@ -312,8 +316,9 @@
       white-space: nowrap;
       max-width: 100%;
     }
-    #subsTable .actions { flex-direction: column; align-items: stretch; gap: 0.35rem; min-width: 0; }
-    #subsTable .actions .btn { width: 100%; justify-content: center; min-height: 32px; padding: 0.35rem 0.5rem; font-size: 0.74rem; }
+    #subsTable .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+    #subsTable .actions .btn { width: 100%; justify-content: center; min-height: 32px; padding: 0.35rem 0.4rem; font-size: 0.74rem; white-space: normal; text-align: center; }
+    #subsTable .actions .btn-approve:disabled { grid-column: 1 / -1; }
     #subsTable tbody tr.submission-main-row { border-bottom: none; }
     #subsTable tbody tr.submission-tracker-row { background: var(--surface); }
     #subsTable tbody tr.submission-tracker-row:hover { background: var(--surface); }
@@ -627,7 +632,13 @@
     .mobile-reorder,
     .reorder-hint-mobile { display: none; }
 
-    @media (max-width: 900px) {
+    @media (min-width: 1051px) {
+      #panelSubmissions .panel-heading h2 { display: none; }
+      #panelSubmissions .panel-heading { padding-bottom: 0.9rem; }
+      #subsTable .submission-main-row > td { padding-block: 0.8rem; }
+    }
+
+    @media (max-width: 1050px) {
       .admin-shell { grid-template-columns: minmax(0, 1fr); }
       .admin-sidebar {
         position: static;
@@ -701,6 +712,7 @@
       }
       #filmsTable tbody td:nth-child(8) { width: auto; }
       #subsTable td { overflow-wrap: anywhere; }
+      #subsTable .td-runtime, #subsTable .td-date { white-space: normal; }
       #filmsTable tbody > tr {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-areas: "thumb title title" "genre runtime status" "date reorder reorder" "actions actions actions";
@@ -901,9 +913,12 @@
 
     <main class="admin-main">
       <header>
-        <div>
+        <div class="admin-header-content">
           <h1 id="adminPageTitle">Films</h1>
-          <span id="filmCountLabel">— films</span>
+          <div class="film-header-meta" id="filmHeaderMeta">
+            <span id="filmCountLabel">— films</span>
+            <span class="reorder-hint" id="desktopReorderHint" hidden>Drag to reorder. First live film is the homepage hero.</span>
+          </div>
         </div>
       </header>
 
@@ -960,7 +975,7 @@
       </div>
     </div>
     <div class="toolbar">
-      <input class="search-input" type="text" placeholder="Search title, director…" id="subSearchInput">
+      <input class="search-input" type="search" aria-label="Search submissions by title or director" placeholder="Search title, director…" id="subSearchInput">
     </div>
     <div class="table-wrap">
       <div id="subTableState" class="state-msg">Loading submissions…</div>
@@ -1280,6 +1295,7 @@ function switchTab(tab) {
     rejectionTracker: 'Rejection Tracker'
   };
   document.getElementById('adminPageTitle').textContent = titles[tab] || 'Admin';
+  document.getElementById('filmHeaderMeta').hidden = tab !== 'films';
   if (tab === 'rejectionArc' && !rejectionArcLoaded) {
     void loadRejectionArc();
   }
@@ -2206,6 +2222,7 @@ function renderFilmsTable(list) {
   document.getElementById('metricPostedFilms').textContent = postedFilms;
   const reorderEnabled = list.length > 0 && canReorderFilmsInCurrentView();
   document.getElementById('mobileReorderHint').hidden = !reorderEnabled;
+  document.getElementById('desktopReorderHint').hidden = !reorderEnabled;
 
   if (list.length === 0) {
     document.getElementById('tableState').style.display = 'block';
@@ -2216,7 +2233,6 @@ function renderFilmsTable(list) {
 
   document.getElementById('tableState').style.display = 'none';
   document.getElementById('filmsTable').style.display = 'table';
-  document.getElementById('filmCountLabel').innerHTML = `${films.length} film${films.length !== 1 ? 's' : ''}${reorderEnabled ? '<span class="reorder-hint">Drag to reorder · top live film = homepage hero</span>' : ''}`;
   list.forEach((film, index) => body.appendChild(createFilmRow(film, index, reorderEnabled)));
 }
 
