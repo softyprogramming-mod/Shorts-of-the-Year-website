@@ -319,6 +319,7 @@
     #subsTable .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
     #subsTable .actions .btn { width: 100%; justify-content: center; min-height: 32px; padding: 0.35rem 0.4rem; font-size: 0.74rem; white-space: normal; text-align: center; }
     #subsTable .actions .btn-approve:disabled { grid-column: 1 / -1; }
+    #subsTable .submission-reject-actions { display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 0.35rem; }
     #subsTable tbody tr.submission-main-row { border-bottom: none; }
     #subsTable tbody tr.submission-tracker-row { background: var(--surface); }
     #subsTable tbody tr.submission-tracker-row:hover { background: var(--surface); }
@@ -3059,7 +3060,15 @@ function createSubRow(sub) {
   const rejectBtn = document.createElement('button');
   rejectBtn.className = 'btn btn-reject';
   rejectBtn.textContent = 'Reject';
-  rejectBtn.addEventListener('click', () => rejectSubmission(mongoId, sub.title, tr));
+  rejectBtn.addEventListener('click', () => rejectSubmission(mongoId, sub.title));
+
+  const discardBtn = document.createElement('button');
+  discardBtn.type = 'button';
+  discardBtn.className = 'btn btn-delete';
+  discardBtn.textContent = '\u00d7';
+  discardBtn.title = 'Delete without sending email';
+  discardBtn.setAttribute('aria-label', discardBtn.title);
+  discardBtn.addEventListener('click', () => rejectSubmission(mongoId, sub.title, discardBtn));
 
   const pauseBtn = document.createElement('button');
   const paused = isSubmissionPaused(sub);
@@ -3079,7 +3088,11 @@ function createSubRow(sub) {
   }
   actions.appendChild(approveBtn);
   actions.appendChild(pauseBtn);
-  actions.appendChild(rejectBtn);
+  const rejectActions = document.createElement('div');
+  rejectActions.className = 'submission-reject-actions';
+  rejectActions.appendChild(rejectBtn);
+  if (!sub.scheduledPublishAt) rejectActions.appendChild(discardBtn);
+  actions.appendChild(rejectActions);
   tdActions.appendChild(actions);
   tr.appendChild(tdActions);
 
@@ -3254,15 +3267,21 @@ document.getElementById('approveConfirm').addEventListener('click', async () => 
   }
 });
 
-async function rejectSubmission(mongoId, title, tr) {
-  if (!confirm(`Reject "${title}" and send rejection email? This cannot be undone.`)) return;
+async function rejectSubmission(mongoId, title, discardBtn) {
+  const discard = Boolean(discardBtn);
+  const action = discard ? 'discardSubmission' : 'reject';
+  const prompt = discard
+    ? `Permanently delete "${title}" and cancel its scheduled decision? No email will be sent.`
+    : `Reject "${title}" and send rejection email? This cannot be undone.`;
+  if (!confirm(prompt)) return;
+  if (discardBtn) discardBtn.disabled = true;
   try {
-    const res = await fetch(`${API_BASE}/admin?action=reject&id=${mongoId}`, {
+    const res = await fetch(`${API_BASE}/admin?action=${action}&id=${encodeURIComponent(mongoId)}`, {
       method: 'DELETE',
       headers: { 'x-admin-password': adminPassword }
     });
     if (!res.ok) {
-      let msg = 'Failed to reject';
+      let msg = discard ? 'Failed to delete submission' : 'Failed to reject';
       try {
         const data = await res.json();
         if (data && data.error) msg = data.error;
@@ -3277,14 +3296,18 @@ async function rejectSubmission(mongoId, title, tr) {
     });
     renderSubsTable(submissions);
     document.getElementById('subsTabCount').textContent = submissions.length;
-    if (result && result.rejectionArcActive) {
+    if (discard) {
+      showToast('Submission deleted without email', 'success');
+    } else if (result && result.rejectionArcActive) {
       void loadRejectionTracker(true);
       showToast('Rejection arc started (moved to tracker)', 'success');
     } else {
       showToast('Submission rejected and email sent', 'success');
     }
   } catch (err) {
-    showToast(err && err.message ? err.message : 'Failed to reject', 'error');
+    showToast(err?.message || (discard ? 'Failed to delete submission' : 'Failed to reject'), 'error');
+  } finally {
+    if (discardBtn) discardBtn.disabled = false;
   }
 }
 

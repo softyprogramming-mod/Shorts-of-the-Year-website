@@ -804,6 +804,18 @@ function doPost(e) {
       return jsonResponse_(result);
     }
 
+    if (action === 'discardSubmission') {
+      if (!body.secret || String(body.secret) !== getWebhookSecret_()) {
+        return jsonResponse_({ success: false, error: 'Unauthorized' });
+      }
+      var discardId = String(body.submissionId || '');
+      var mongoId = String(body.mongoId || '');
+      if (!discardId || !mongoId) {
+        return jsonResponse_({ success: false, error: 'Missing submission identifier' });
+      }
+      return jsonResponse_(discardSubmission_(discardId, mongoId));
+    }
+
     if (action === 'pauseSubmission') {
       var pauseSecret = String(body.secret || '');
       var pauseExpected = getWebhookSecret_();
@@ -895,6 +907,34 @@ function jsonResponse_(obj) {
 function getWebhookSecret_() {
   var props = PropertiesService.getScriptProperties();
   return props.getProperty('WEBHOOK_SECRET') || getAdminPassword_();
+}
+
+function discardSubmission_(submissionId, mongoId) {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('publish_queued_' + submissionId)) {
+    return { success: false, error: 'This submission has already entered the publication workflow.' };
+  }
+  if (listActiveRejectionArcs_().some(function(arc) { return arc.submissionId === submissionId; })) {
+    return { success: false, error: 'A rejection arc has already started for this submission.' };
+  }
+
+  var response = UrlFetchApp.fetch(
+    CONFIG.API_BASE + '/admin?action=deletePendingSubmission&id=' + encodeURIComponent(mongoId),
+    {
+      method: 'delete',
+      headers: { 'x-admin-password': getAdminPassword_() },
+      muteHttpExceptions: true
+    }
+  );
+  if (response.getResponseCode() !== 200) {
+    return { success: false, error: 'Could not delete the pending submission (HTTP ' + response.getResponseCode() + ').' };
+  }
+
+  cancelSubmissionTriggerBySubmissionId_(submissionId);
+  props.deleteProperty(submissionId);
+  props.deleteProperty('decision_' + submissionId);
+  props.deleteProperty('paused_' + submissionId);
+  return { success: true };
 }
 
 function cancelSubmissionTriggerBySubmissionId_(submissionId) {
