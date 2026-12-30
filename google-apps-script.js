@@ -19,6 +19,7 @@ const CONFIG = {
   MAX_DELAY_HOURS: 72,
   PUBLISH_DELAY_HOURS_AFTER_ACCEPTANCE: 12,
   BCC_EMAIL: 'softyprogramming@gmail.com',
+  ACCEPTANCE_BCC_EMAILS: ['willkempner@gmail.com', 'artdlrco@gmail.com'],
   ADMIN_EMAIL: 'softyprogramming@gmail.com',
   OWNER_ALERT_EMAIL: 'softyprogramming@gmail.com'
 };
@@ -65,50 +66,50 @@ const OPENING_SENTENCES = [
   'Director {DIRECTOR} presents {TITLE}, a compelling study',
   'With {TITLE}, {DIRECTOR} delivers a {GENRE_ADJ} work',
   '{DIRECTOR}\'s {TITLE} is a {GENRE_ADJ} achievement',
-  'In this {GENRE_ADJ} work, {DIRECTOR} explores',
+  'In this {GENRE_ADJ} work, {DIRECTOR} explores {QUALITY}',
   '{TITLE} showcases {DIRECTOR}\'s talent for {GENRE_ADJ} storytelling',
   'Director {DIRECTOR}\'s {TITLE} is a confident exploration',
   '{DIRECTOR} demonstrates remarkable control in {TITLE}',
-  'Through {TITLE}, {DIRECTOR} examines',
+  'Through {TITLE}, {DIRECTOR} examines {QUALITY}',
   '{TITLE} is a {GENRE_ADJ} film that resonates',
   '{DIRECTOR} brings a fresh perspective to {GENRE} with {TITLE}',
-  'In {TITLE}, {DIRECTOR} weaves together',
+  'In {TITLE}, {DIRECTOR} weaves together {QUALITY} and {QUALITY}',
   '{TITLE} represents {DIRECTOR}\'s unique approach to {GENRE}',
   'Director {DIRECTOR} crafts something special with {TITLE}',
   '{TITLE} announces {DIRECTOR} as a voice worth following',
   'With {TITLE}, {DIRECTOR} proves adept at {GENRE_ADJ} filmmaking',
   '{DIRECTOR}\'s {TITLE} stands out for its {QUALITY}',
-  'In this {GENRE_ADJ} short, {DIRECTOR} delivers',
+  'In this {GENRE_ADJ} short, {DIRECTOR} delivers a carefully realized film',
   '{TITLE} finds {DIRECTOR} in complete command',
   'Director {DIRECTOR} shows maturity beyond expectations in {TITLE}',
   '{TITLE} marks an impressive {GENRE} entry from {DIRECTOR}',
-  'Through {TITLE}, director {DIRECTOR} demonstrates',
+  'Through {TITLE}, director {DIRECTOR} demonstrates {QUALITY}',
   '{DIRECTOR} brings authentic vision to {TITLE}',
   'In {TITLE}, {DIRECTOR} balances {QUALITY} with {QUALITY}',
-  '{TITLE} showcases {DIRECTOR}\'s keen eye for',
-  'Director {DIRECTOR}\'s {TITLE} is a testament to',
+  '{TITLE} showcases {DIRECTOR}\'s keen eye for {QUALITY}',
+  'Director {DIRECTOR}\'s {TITLE} is a testament to {QUALITY}',
   'With {TITLE}, {DIRECTOR} establishes a distinctive style',
-  '{TITLE} reflects {DIRECTOR}\'s commitment to',
-  'In this {GENRE_ADJ} work, {DIRECTOR} navigates',
+  '{TITLE} reflects {DIRECTOR}\'s commitment to {QUALITY}',
+  'In this {GENRE_ADJ} work, {DIRECTOR} navigates questions of form and meaning',
   '{DIRECTOR} creates a powerful statement with {TITLE}',
   '{TITLE} finds strength in {DIRECTOR}\'s {QUALITY}',
   'Director {DIRECTOR} approaches {GENRE} with fresh eyes in {TITLE}',
-  'Through {TITLE}, {DIRECTOR} invites viewers to',
-  '{TITLE} demonstrates {DIRECTOR}\'s understanding of',
+  'Through {TITLE}, {DIRECTOR} invites viewers to consider the possibilities of short cinema',
+  '{TITLE} demonstrates {DIRECTOR}\'s understanding of {QUALITY}',
   '{DIRECTOR} delivers assured filmmaking with {TITLE}',
-  'In {TITLE}, director {DIRECTOR} builds',
+  'In {TITLE}, director {DIRECTOR} builds a world shaped by {QUALITY}',
   '{TITLE} marks {DIRECTOR} as a filmmaker to watch',
   'Director {DIRECTOR}\'s {TITLE} operates on multiple levels',
   'With {TITLE}, {DIRECTOR} captures something essential',
-  '{TITLE} reveals {DIRECTOR}\'s talent for',
-  'In this {GENRE_ADJ} piece, {DIRECTOR} explores',
+  '{TITLE} reveals {DIRECTOR}\'s talent for {QUALITY}',
+  'In this {GENRE_ADJ} piece, {DIRECTOR} explores {QUALITY}',
   '{DIRECTOR} shows remarkable restraint in {TITLE}',
   '{TITLE} finds {DIRECTOR} working at the height of creativity',
   'Director {DIRECTOR} brings intelligence to {TITLE}',
-  'Through {TITLE}, {DIRECTOR} examines the complexities of',
+  'Through {TITLE}, {DIRECTOR} examines the complexities of cinematic storytelling',
   '{TITLE} is a {GENRE_ADJ} film that lingers',
   '{DIRECTOR} demonstrates cinematic maturity with {TITLE}',
-  'In {TITLE}, {DIRECTOR} creates a world that feels',
+  'In {TITLE}, {DIRECTOR} creates a world that feels carefully observed',
   '{DIRECTOR} approaches {TITLE} as a {GENRE_ADJ} exercise',
   'With {TITLE}, {DIRECTOR} offers a {GENRE_ADJ} perspective',
   '{TITLE} finds {DIRECTOR} working within the {GENRE} tradition',
@@ -170,27 +171,27 @@ const OPENING_SENTENCES = [
   '{DIRECTOR} approaches {TITLE} as a meditation',
   'In {TITLE}, {DIRECTOR} constructs a {GENRE_ADJ} inquiry',
   '{DIRECTOR}\'s {TITLE} unfolds as a study',
-  '{TITLE} situates {DIRECTOR} within a lineage',
+  '{TITLE} situates {DIRECTOR} within a lineage of formally engaged cinema',
   'With {TITLE}, {DIRECTOR} offers a {GENRE_ADJ} reflection',
   '{DIRECTOR} frames {TITLE} as an examination',
-  'In this {GENRE_ADJ} {GENRE}, {DIRECTOR} considers',
-  '{TITLE} reveals {DIRECTOR} to be a filmmaker attentive',
+  'In this {GENRE_ADJ} {GENRE}, {DIRECTOR} considers the relationship between form and meaning',
+  '{TITLE} reveals {DIRECTOR} to be a filmmaker attentive to {QUALITY}',
   '{DIRECTOR}\'s latest, {TITLE}, emerges as a {GENRE_ADJ} work',
-  'Through {TITLE}, {DIRECTOR} engages',
-  '{TITLE} confirms {DIRECTOR} as a director invested',
+  'Through {TITLE}, {DIRECTOR} engages with the possibilities of cinematic form',
+  '{TITLE} confirms {DIRECTOR} as a director invested in {QUALITY}',
   '{DIRECTOR} situates {TITLE} within a {GENRE_ADJ} tradition',
   'In {TITLE}, a distinctly {GENRE_ADJ} sensibility guides {DIRECTOR}',
   '{DIRECTOR} shapes {TITLE} into a {GENRE_ADJ} exploration',
   '{TITLE} marks a moment in {DIRECTOR}\'s evolving practice',
-  '{DIRECTOR} crafts {TITLE} as a vehicle',
+  '{DIRECTOR} crafts {TITLE} as a vehicle for {QUALITY}',
   'In this work, {DIRECTOR} advances a {GENRE_ADJ} approach',
-  '{TITLE} allows {DIRECTOR} to examine',
+  '{TITLE} allows {DIRECTOR} to examine {QUALITY}',
   '{DIRECTOR}\'s vision in {TITLE} crystallizes as a {GENRE_ADJ} statement',
-  '{TITLE} positions {DIRECTOR} as a filmmaker concerned',
+  '{TITLE} positions {DIRECTOR} as a filmmaker concerned with {QUALITY}',
   'With a {GENRE_ADJ} lens, {DIRECTOR} approaches {TITLE}',
   '{DIRECTOR} renders {TITLE} as a formally attentive work',
   '{TITLE} stands as a {GENRE_ADJ} contribution',
-  'In {TITLE}, {DIRECTOR} demonstrates a commitment',
+  'In {TITLE}, {DIRECTOR} demonstrates a commitment to {QUALITY}',
   '{DIRECTOR}\'s authorship is evident in {TITLE}, a {GENRE_ADJ} project',
   '{DIRECTOR} situates {TITLE} as a study in {QUALITY}',
   '{TITLE} embodies {DIRECTOR}\'s {GENRE_ADJ} sensibility',
@@ -639,6 +640,231 @@ const GENRE_ADJECTIVES = {
   'OTHER': ['formally assured', 'thematically attentive', 'structurally deliberate', 'tonally precise', 'carefully composed', 'thoughtfully mounted', 'story-attentive', 'aesthetically disciplined', 'meticulously crafted', 'visually attentive', 'rigorously constructed', 'affectively nuanced', 'compositionally refined', 'structurally coherent', 'stylistically controlled', 'atmospherically shaped', 'conceptually attentive', 'methodically paced', 'purposefully framed', 'artistically grounded', 'plot-conscious', 'craft-conscious', 'aesthetically measured', 'intention-driven', 'perspective-centered', 'thematically anchored', 'compositionally balanced', 'tempo-disciplined', 'carefully structured', 'form-consistent', 'artistically focused', 'discipline-driven', 'deliberately shaped', 'cinematically articulate', 'thoughtfully realized', 'formally grounded', 'precision-focused', 'structurally refined', 'tonally coherent', 'stylistically measured', 'narratively disciplined', 'carefully articulated', 'aesthetically coherent', 'methodically structured', 'emotionally grounded', 'visually disciplined', 'structurally intentional', 'thematically resonant', 'compositionally assured', 'cinematically focused', 'politically aware', 'ideologically precise', 'structurally attentive', 'class-conscious', 'socially reflective', 'materially disciplined', 'systemically tuned', 'critically framed', 'conceptually grounded', 'behaviorally attentive', 'socially nuanced', 'politically resonant', 'textually layered', 'materially precise', 'ideologically calibrated', 'structurally focused', 'critique-driven']
 };
 
+const GENRE_REVIEW_PARTS = {
+  'Drama': {
+    openings: [
+      '{DIRECTOR} shapes {TITLE} as a {GENRE_ADJ} study of character and consequence',
+      'In {TITLE}, {DIRECTOR} builds drama from performance, conflict, and restraint',
+      '{TITLE} gives {DIRECTOR} room to explore emotional pressure with a {GENRE_ADJ} touch',
+      'With {TITLE}, {DIRECTOR} centers the drama in behavior, silence, and difficult choices'
+    ],
+    middles: [
+      'with performances that carry the emotional weight of the story',
+      'through character dynamics that give the conflict a lived-in texture',
+      'while letting small gestures accumulate into dramatic force',
+      'that treats emotional restraint as a source of tension',
+      'with a careful attention to interior conflict',
+      'through scenes that privilege character over plot mechanics'
+    ],
+    closings: [
+      'A measured drama that trusts character and emotional consequence.',
+      '{DIRECTOR} shows a clear command of dramatic tone.',
+      'The result is a drama grounded in performance and restraint.',
+      'A strong dramatic work shaped by emotional precision.'
+    ]
+  },
+  'Comedy': {
+    openings: [
+      '{DIRECTOR} turns {TITLE} into a {GENRE_ADJ} comic study',
+      'In {TITLE}, {DIRECTOR} builds comedy from timing, character, and escalation',
+      '{TITLE} showcases {DIRECTOR}\'s feel for comic rhythm',
+      'With {TITLE}, {DIRECTOR} finds humor in the pressure points of everyday behavior',
+      '{DIRECTOR} approaches {TITLE} as a {GENRE_ADJ} exercise in comic tension',
+      'In {TITLE}, director {DIRECTOR} shapes a comedy of awkward timing and controlled absurdity',
+      '{TITLE} lets {DIRECTOR} work through a distinctly {GENRE_ADJ} comic premise',
+      'Director {DIRECTOR} gives {TITLE} a comic pulse rooted in performance and situation'
+    ],
+    middles: [
+      'with comic timing that gives the premise room to escalate',
+      'through performances calibrated around awkward pauses and small reversals',
+      'while letting the humor emerge from character rather than punchline mechanics',
+      'that understands how discomfort can become comic momentum',
+      'with a dry sense of timing that sharpens each exchange',
+      'through situational humor that grows naturally from the setup',
+      'while balancing deadpan restraint with carefully placed absurdity',
+      'that keeps the comic premise focused without flattening its characters',
+      'with observational humor grounded in recognizable social behavior',
+      'through editing rhythms that support the jokes without overexplaining them',
+      'while finding laughs in escalation, silence, and tonal precision',
+      'that treats comedy as a matter of rhythm, pressure, and release'
+    ],
+    closings: [
+      'A sharply handled comedy that understands the value of timing.',
+      'The result is a comic short with a clear sense of rhythm and restraint.',
+      '{DIRECTOR} shows a strong command of comedic tone.',
+      'A funny, carefully shaped entry in contemporary comedy.',
+      'This is comedy built from observation rather than noise.',
+      'A confident comic work that knows when to hold back and when to push.',
+      'The film marks {DIRECTOR} as a filmmaker with a real ear for comic behavior.',
+      'A strong comedy that turns a simple premise into something sharply performed.'
+    ]
+  },
+  'Documentary': {
+    openings: [
+      '{DIRECTOR} approaches {TITLE} as a {GENRE_ADJ} act of observation',
+      'In {TITLE}, {DIRECTOR} builds documentary force through access, attention, and context',
+      '{TITLE} finds {DIRECTOR} working in a {GENRE_ADJ} nonfiction mode',
+      'With {TITLE}, {DIRECTOR} turns inquiry into a carefully observed documentary portrait'
+    ],
+    middles: [
+      'with an observational eye that gives the subject room to breathe',
+      'through nonfiction detail that grounds the film in lived experience',
+      'while shaping its subject with patience and ethical attention',
+      'that understands documentary tension as a matter of context and perspective',
+      'with a clear sense of what the camera can reveal without overstatement',
+      'through careful attention to testimony, environment, and implication'
+    ],
+    closings: [
+      'A thoughtful documentary that respects both subject and viewer.',
+      '{DIRECTOR} demonstrates a strong command of nonfiction storytelling.',
+      'The result is a documentary with clarity, patience, and purpose.',
+      'A compelling nonfiction work rooted in observation and context.'
+    ]
+  },
+  'Horror': {
+    openings: [
+      '{DIRECTOR} turns {TITLE} into a {GENRE_ADJ} exercise in dread',
+      'In {TITLE}, {DIRECTOR} builds horror through atmosphere, tension, and implication',
+      '{TITLE} lets {DIRECTOR} work in a {GENRE_ADJ} register of unease',
+      'With {TITLE}, {DIRECTOR} treats fear as a matter of pacing, mood, and control'
+    ],
+    middles: [
+      'with dread that gathers through atmosphere rather than shock alone',
+      'through images that keep tension suspended just beneath the surface',
+      'while using silence and negative space to sharpen unease',
+      'that understands horror as a rhythm of anticipation and release',
+      'with a controlled sense of menace that gives each moment weight',
+      'through visual restraint that makes the threat feel more pervasive'
+    ],
+    closings: [
+      'A controlled horror work that knows how to sustain unease.',
+      '{DIRECTOR} shows a strong instinct for atmosphere and dread.',
+      'The result is horror built from mood, pressure, and restraint.',
+      'A tense genre piece with a clear command of fear and pacing.'
+    ]
+  },
+  'Sci-Fi': {
+    openings: [
+      '{DIRECTOR} uses {TITLE} as a {GENRE_ADJ} speculative framework',
+      'In {TITLE}, {DIRECTOR} builds science fiction from concept, consequence, and atmosphere',
+      '{TITLE} places {DIRECTOR} in a {GENRE_ADJ} mode of cinematic speculation',
+      'With {TITLE}, {DIRECTOR} treats genre as a way to test ideas about the present'
+    ],
+    middles: [
+      'with speculative details that make the central idea feel tangible',
+      'through world-building that serves the concept rather than overwhelming it',
+      'while using genre mechanics to sharpen its philosophical questions',
+      'that understands science fiction as a space for pressure-testing human behavior',
+      'with a concept-driven structure that keeps the stakes intellectually clear',
+      'through a future-facing premise grounded in recognizable emotion'
+    ],
+    closings: [
+      'A thoughtful science-fiction work with a clear conceptual spine.',
+      '{DIRECTOR} shows a strong command of speculative storytelling.',
+      'The result is sci-fi that values ideas as much as atmosphere.',
+      'A compelling genre piece shaped by concept and consequence.'
+    ]
+  },
+  'Thriller': {
+    openings: [
+      '{DIRECTOR} shapes {TITLE} as a {GENRE_ADJ} study in pressure',
+      'In {TITLE}, {DIRECTOR} builds thriller mechanics through pacing, tension, and control',
+      '{TITLE} gives {DIRECTOR} a framework for suspense and escalation',
+      'With {TITLE}, {DIRECTOR} turns uncertainty into a source of narrative momentum'
+    ],
+    middles: [
+      'with pacing that keeps the pressure steadily tightening',
+      'through controlled escalation that gives each turn consequence',
+      'while sustaining suspense without losing sight of character',
+      'that treats tension as a product of timing and withheld information',
+      'with a lean sense of narrative pressure',
+      'through scenes structured around risk, delay, and discovery'
+    ],
+    closings: [
+      'A taut thriller that understands suspense as structure.',
+      '{DIRECTOR} shows a confident command of tension and pacing.',
+      'The result is a thriller built on pressure, control, and escalation.',
+      'A strong suspense piece with a clear sense of momentum.'
+    ]
+  },
+  'Animation': {
+    openings: [
+      '{DIRECTOR} gives {TITLE} a {GENRE_ADJ} animated language',
+      'In {TITLE}, {DIRECTOR} builds animation from movement, design, and visual rhythm',
+      '{TITLE} showcases {DIRECTOR}\'s attention to animated form and texture',
+      'With {TITLE}, {DIRECTOR} treats animation as a space for expressive visual invention'
+    ],
+    middles: [
+      'with design choices that give the world a distinct visual identity',
+      'through movement and texture that carry emotional meaning',
+      'while using animated form to shape tone and rhythm',
+      'that understands animation as more than illustration',
+      'with visual craft that makes each frame feel intentionally composed',
+      'through stylized detail that supports the film\'s emotional logic'
+    ],
+    closings: [
+      'A carefully crafted animated work with a strong visual identity.',
+      '{DIRECTOR} shows a clear command of animated form.',
+      'The result is animation shaped by design, rhythm, and feeling.',
+      'A visually expressive film that uses animation with real purpose.'
+    ]
+  },
+  'Experimental': {
+    openings: [
+      '{DIRECTOR} approaches {TITLE} as a {GENRE_ADJ} investigation of form',
+      'In {TITLE}, {DIRECTOR} foregrounds structure, rhythm, and perception',
+      '{TITLE} places {DIRECTOR} firmly in a {GENRE_ADJ} experimental mode',
+      'With {TITLE}, {DIRECTOR} treats cinema as a space for formal inquiry'
+    ],
+    middles: [
+      'with structural choices that challenge ordinary narrative expectation',
+      'through rhythm, repetition, and abstraction rather than conventional plot',
+      'while using form itself as the central expressive material',
+      'that asks viewers to attend to image, duration, and perception',
+      'with a willingness to let texture and arrangement carry meaning',
+      'through a form-conscious approach that privileges sensation and structure'
+    ],
+    closings: [
+      'A rigorous experimental work that commits fully to its formal logic.',
+      '{DIRECTOR} shows a clear investment in cinematic form.',
+      'The result is an experimental film defined by structure and perception.',
+      'A bold formal piece that treats cinema as inquiry.'
+    ]
+  }
+};
+
+function normalizeGenre(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return 'OTHER';
+  if (GENRE_ADJECTIVES[raw]) return raw;
+
+  const compact = raw.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
+  const aliases = {
+    drama: 'Drama',
+    dramatic: 'Drama',
+    comedy: 'Comedy',
+    comedic: 'Comedy',
+    documentary: 'Documentary',
+    doc: 'Documentary',
+    docs: 'Documentary',
+    horror: 'Horror',
+    scifi: 'Sci-Fi',
+    sciencefiction: 'Sci-Fi',
+    thriller: 'Thriller',
+    animation: 'Animation',
+    animated: 'Animation',
+    experimental: 'Experimental',
+    experiment: 'Experimental',
+    xr: 'Experimental',
+    romance: 'Romance',
+    action: 'Action',
+    actionadventure: 'Action/Adventure',
+    actionandadventure: 'Action/Adventure',
+    fantasy: 'Fantasy'
+  };
+  return aliases[compact] || 'OTHER';
+}
+
 
 
 const QUALITIES = [
@@ -651,7 +877,7 @@ const QUALITIES = [
   'subtle character work', 'tonal ambition', 'visual coherence', 'stylistic consistency',
   'formal experimentation', 'deliberate pacing', 'atmospheric control', 'production design detail',
   'conceptual clarity', 'cinematic restraint', 'narrative patience', 'structural discipline',
-  'sound design work', 'controlled minimalism', 'measured scope', 'a clear directorial perspective',
+  'sound design work', 'controlled minimalism', 'measured scope', 'clear directorial perspective',
   'disciplined execution', 'quiet confidence',
   'formal minimalism', 'measured execution', 'structural simplicity', 'narrative restraint',
   'tonal consistency', 'controlled pacing', 'austere framing', 'modest ambition',
@@ -660,7 +886,7 @@ const QUALITIES = [
   'tonal steadiness', 'limited scale', 'minimalist design', 'measured atmosphere',
   'intentional stillness', 'understated approach', 'straightforward storytelling',
   'consistent mood', 'disciplined framing', 'pared-down aesthetics', 'practical staging',
-  'reserved tone', 'unembellished presentation', 'a clear structural framework',
+  'reserved tone', 'unembellished presentation', 'clear structural framework',
   'formal precision', 'structural coherence', 'thematic discipline', 'psychological acuity', 'spatial awareness',
   'rhythmic control', 'tonal intelligence', 'visual rigor', 'conceptual clarity',
   'performance calibration', 'dramatic architecture', 'editorial discipline', 'compositional control',
@@ -2031,7 +2257,43 @@ function applyDirectorAgreement_(text, director, isPlural) {
     ['maintains', 'maintain'],
     ['prioritizes', 'prioritize'],
     ['confirms', 'confirm'],
-    ['configures', 'configure']
+    ['configures', 'configure'],
+    ['brings', 'bring'],
+    ['presents', 'present'],
+    ['explores', 'explore'],
+    ['weaves', 'weave'],
+    ['establishes', 'establish'],
+    ['invites', 'invite'],
+    ['captures', 'capture'],
+    ['offers', 'offer'],
+    ['pursues', 'pursue'],
+    ['continues', 'continue'],
+    ['leans', 'lean'],
+    ['attempts', 'attempt'],
+    ['experiments', 'experiment'],
+    ['makes', 'make'],
+    ['adopts', 'adopt'],
+    ['works', 'work'],
+    ['shapes', 'shape'],
+    ['emphasizes', 'emphasize'],
+    ['favors', 'favor'],
+    ['stays', 'stay'],
+    ['constructs', 'construct'],
+    ['considers', 'consider'],
+    ['engages', 'engage'],
+    ['advances', 'advance'],
+    ['renders', 'render'],
+    ['negotiates', 'negotiate'],
+    ['investigates', 'investigate'],
+    ['envisions', 'envision'],
+    ['articulates', 'articulate'],
+    ['orchestrates', 'orchestrate'],
+    ['achieves', 'achieve'],
+    ['interrogates', 'interrogate'],
+    ['exposes', 'expose'],
+    ['analyzes', 'analyze'],
+    ['highlights', 'highlight'],
+    ['displays', 'display']
   ];
 
   directVerbPairs.forEach(function(pair) {
@@ -2040,8 +2302,8 @@ function applyDirectorAgreement_(text, director, isPlural) {
   });
 
   out = out
-    .replace(new RegExp('\\bdirector ' + escapeRegex_(director) + '\\b', 'g'), 'directors ' + director)
-    .replace(new RegExp('\\bDirector ' + escapeRegex_(director) + '\\b', 'g'), 'Directors ' + director)
+    .replace(new RegExp('\\bdirector ' + escapeRegex_(director) + '(?=\\s|[.,;!?]|$)', 'g'), 'directors ' + director)
+    .replace(new RegExp('\\bDirector ' + escapeRegex_(director) + '(?=\\s|[.,;!?]|$)', 'g'), 'Directors ' + director)
     .replace(/\ba promising filmmaker\b/g, 'promising filmmakers')
     .replace(/\ba filmmaker with serious potential\b/g, 'filmmakers with serious potential')
     .replace(/\ba filmmaker to watch\b/g, 'filmmakers to watch');
@@ -2052,8 +2314,6 @@ function applyDirectorAgreement_(text, director, isPlural) {
 function normalizeReviewText_(text) {
   var out = String(text || '')
     .replace(/\s+/g, ' ')
-    // Avoid duplicated "balances X with X..." constructions.
-    .replace(/\bbalances ([^,.;]+?) with \1(\b[^,.;]*)/gi, 'balances $1$2')
     .replace(/,\s+(that\b)/gi, ' $1')
     .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/([,.;:!?])([^\s])/g, '$1 $2')
@@ -2065,132 +2325,85 @@ function normalizeReviewText_(text) {
   return out;
 }
 
+// Openings are complete clauses. Add one compatible detail, never a chain of modifiers.
 function getMiddleFragmentLead_(fragment) {
-  var s = String(fragment || '').trim().toLowerCase();
-  if (s.indexOf('through ') === 0) return 'through';
-  if (s.indexOf('with ') === 0) return 'with';
-  if (s.indexOf('while ') === 0) return 'while';
-  if (s.indexOf('that ') === 0) return 'that';
-  return 'other';
+  var match = String(fragment || '').trim().match(/^(through|with|while|that)\b/i);
+  return match ? match[1].toLowerCase() : 'other';
 }
 
-function getMiddleFragmentFirstWord_(fragment) {
-  var m = String(fragment || '').trim().toLowerCase().match(/^([a-z]+)/);
-  return m && m[1] ? m[1] : '';
-}
-
-function pickMiddleSentences_() {
-  var selected = [];
-  var usedText = {};
-  var usedLead = {};
-  var usedFirstWord = {};
-  var attempts = 0;
-
-  while (selected.length < 3 && attempts < 300) {
-    attempts += 1;
-    var candidate = randomChoice(MIDDLE_SENTENCES);
-    if (!candidate || usedText[candidate]) continue;
-
-    var lead = getMiddleFragmentLead_(candidate);
-    var firstWord = getMiddleFragmentFirstWord_(candidate);
-
-    // Keep middle fragments from sounding like a broken list:
-    // don't repeat the same connector style (especially "through").
-    if (lead !== 'other' && usedLead[lead]) continue;
-    if (firstWord && usedFirstWord[firstWord]) continue;
-
-    usedText[candidate] = true;
-    if (lead !== 'other') usedLead[lead] = true;
-    if (firstWord) usedFirstWord[firstWord] = true;
-    selected.push(candidate);
-  }
-
-  // Relax connector restrictions if needed, but still avoid exact duplicates
-  // and repeated leading words.
-  attempts = 0;
-  while (selected.length < 3 && attempts < 300) {
-    attempts += 1;
-    var candidate2 = randomChoice(MIDDLE_SENTENCES);
-    if (!candidate2 || usedText[candidate2]) continue;
-    var firstWord2 = getMiddleFragmentFirstWord_(candidate2);
-    if (firstWord2 && usedFirstWord[firstWord2]) continue;
-    usedText[candidate2] = true;
-    if (firstWord2) usedFirstWord[firstWord2] = true;
-    selected.push(candidate2);
-  }
-
-  // Absolute fallback: unique text only.
-  attempts = 0;
-  while (selected.length < 3 && attempts < 300) {
-    attempts += 1;
-    var candidate3 = randomChoice(MIDDLE_SENTENCES);
-    if (!candidate3 || usedText[candidate3]) continue;
-    usedText[candidate3] = true;
-    selected.push(candidate3);
-  }
-
-  // If a restrictive "that ..." clause is present, place it first so it
-  // attaches to the opening phrase instead of to a prior comma phrase.
-  selected.sort(function(a, b) {
-    var aThat = getMiddleFragmentLead_(a) === 'that' ? 0 : 1;
-    var bThat = getMiddleFragmentLead_(b) === 'that' ? 0 : 1;
-    return aThat - bThat;
+function pickReviewMiddle_(pool, opening) {
+  var seen = new Set();
+  var openingText = String(opening || '').toLowerCase();
+  var candidates = (pool || []).filter(function(fragment) {
+    var key = String(fragment || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!key || seen.has(key) || getMiddleFragmentLead_(fragment) === 'other') return false;
+    seen.add(key);
+    var lead = getMiddleFragmentLead_(fragment);
+    if (lead !== 'that' && new RegExp('\\b' + lead + ' ').test(openingText)) return false;
+    return !openingText.includes(key);
   });
-
-  return selected;
+  return candidates.length ? [randomChoice(candidates)] : [];
 }
 
 function buildReviewSentence_(opening, middles) {
-  var parts = Array.isArray(middles) ? middles.slice(0) : [];
-  var out = String(opening || '');
-
-  parts.forEach(function(fragment, idx) {
-    if (!fragment) return;
-    var lead = getMiddleFragmentLead_(fragment);
-    if (idx === 0) {
-      out += ' ' + fragment;
-      return;
-    }
-    if (lead === 'that') {
-      out += ' ' + fragment;
-      return;
-    }
-    out += ', ' + fragment;
+  var out = String(opening || '').trim();
+  var fragment = (Array.isArray(middles) ? middles : []).find(function(part) {
+    return getMiddleFragmentLead_(part) !== 'other';
   });
+  if (!fragment) return out;
+  var lead = getMiddleFragmentLead_(fragment);
+  // A relative clause needs a film subject, not an arbitrary noun in the opening.
+  if (lead === 'that') return out + '; the film ' + fragment.trim().replace(/^that\s+/i, '');
+  return out + ', ' + fragment.trim();
+}
 
-  return out;
+function fillReviewTemplate_(template, formData, genre, genreAdj, qualities) {
+  var available = Array.from(new Set(qualities));
+  var chosen = [];
+  var text = String(template || '').replace(/{QUALITY}/g, function() {
+    var pool = available.filter(function(quality) {
+      return !chosen.includes(quality) && !String(template).toLowerCase().includes(quality.toLowerCase());
+    });
+    var quality = randomChoice(pool.length ? pool : available);
+    chosen.push(quality);
+    return quality;
+  });
+  // Normalize template text before inserting names/titles, which must remain untouched.
+  text = text.replace(/{GENRE}/g, function() { return genre.toLowerCase(); })
+    .replace(/{GENRE_ADJ}/g, function() { return genreAdj; })
+    .replace(/\b(a|an) ([a-z][a-z-]*)/gi, function(_, article, word) {
+      var vowelSound = /^[aeiou]/i.test(word) && !/^(uni(?:que|ver|form|on|t|f)|use|user|usual|one)/i.test(word);
+      var next = vowelSound ? 'an' : 'a';
+      if (article[0] === article[0].toUpperCase()) next = next[0].toUpperCase() + next.slice(1);
+      return next + ' ' + word;
+    });
+  var plural = parseDirectorNames(formData.director).length > 1;
+  text = applyDirectorAgreement_(text, '{DIRECTOR}', plural);
+  text = normalizeReviewText_(text);
+  return text.replace(/{(TITLE|DIRECTOR)}/g, function(_, token) {
+    return token === 'TITLE' ? (formData.title || 'this film') : formatNames(formData.director);
+  });
+}
+
+
+
+function pickReviewTemplate_(general, genreSpecific) {
+  var pool = genreSpecific && genreSpecific.length && Math.random() < 0.4 ? genreSpecific : general;
+  return randomChoice(Array.from(new Set(pool)));
 }
 
 function generateReview(formData) {
-  const opening = randomChoice(OPENING_SENTENCES);
-  const middles = pickMiddleSentences_();
-  const closing = randomChoice(CLOSING_SENTENCES);
-
-  const genre = (formData.genre || 'film').toString();
-  const genreAdjs = GENRE_ADJECTIVES[genre] || ['compelling', 'engaging', 'thoughtful'];
-  const genreAdj = randomChoice(genreAdjs);
-  const quality1 = randomChoice(QUALITIES);
-  const quality2 = randomChoice(QUALITIES.filter(function(q) { return q !== quality1; }));
-  const directorNames = parseDirectorNames(formData.director);
-  const isPluralDirector = directorNames.length > 1;
-  const director = formatNames(formData.director);
-
-  let review = buildReviewSentence_(opening, middles) + '. ' + closing;
-
-  review = review
-    .replace(/{TITLE}/g, formData.title || 'this film')
-    .replace(/{DIRECTOR}/g, director)
-    .replace(/{GENRE}/g, genre.toLowerCase())
-    .replace(/{GENRE_ADJ}/g, genreAdj);
-
-  let qualityCounter = 0;
-  review = review.replace(/{QUALITY}/g, function() {
-    qualityCounter += 1;
-    return qualityCounter === 1 ? quality1 : quality2;
-  });
-
-  review = applyDirectorAgreement_(review, director, isPluralDirector);
-  return normalizeReviewText_(review);
+  formData = formData || {};
+  const genre = normalizeGenre(formData.genre);
+  const genreParts = GENRE_REVIEW_PARTS[genre] || {};
+  const opening = pickReviewTemplate_(OPENING_SENTENCES, genreParts.openings);
+  // Keep both the full general library and the more targeted genre details reachable.
+  const middlePool = genreParts.middles && Math.random() < 0.55 ? genreParts.middles : MIDDLE_SENTENCES;
+  const middles = pickReviewMiddle_(middlePool, opening);
+  const closing = pickReviewTemplate_(CLOSING_SENTENCES, genreParts.closings);
+  const genreAdj = randomChoice(GENRE_ADJECTIVES[genre] || GENRE_ADJECTIVES.OTHER);
+  return fillReviewTemplate_(buildReviewSentence_(opening, middles) + '. ' + closing,
+    formData, genre === 'OTHER' ? 'film' : genre, genreAdj, QUALITIES);
 }
 
 // ==================== MONGODB / VERCEL API ====================
@@ -2525,7 +2738,7 @@ function sendAcceptanceEmail(formData, review, scheduled) {
     + "Thank you for sharing your work with us. We're excited to showcase \"" + title + "\" to our audience.\n\n"
     + "Best regards,\nThe Shorts of the Year Team\n\nwww.shortsoftheyear.com | @shortsoftheyear";
 
-  sendEmailWithBcc_(recipient, subject, plainBody, htmlBody);
+  sendEmailWithBcc_(recipient, subject, plainBody, htmlBody, null, CONFIG.ACCEPTANCE_BCC_EMAILS);
 }
 
 function sendRejectionEmail(formData) {
@@ -2540,17 +2753,22 @@ function sendRejectionEmail(formData) {
   sendEmailWithBcc_(recipient, subject, body, null);
 }
 
-function sendEmailWithBcc_(to, subject, body, htmlBody, senderName) {
+function sendEmailWithBcc_(to, subject, body, htmlBody, senderName, extraBcc) {
+  const bcc = Array.from(new Set([CONFIG.BCC_EMAIL].concat(extraBcc || []).map(function(address) {
+    return normalizeEmail_(address).toLowerCase();
+  }).filter(function(address) {
+    return address && address !== to.toLowerCase();
+  }))).join(',');
   const payload = {
     to: to,
     subject: subject,
     body: body,
-    name: senderName || CONFIG.SENDER_NAME,
-    bcc: CONFIG.BCC_EMAIL
+    name: senderName || CONFIG.SENDER_NAME
   };
+  if (bcc) payload.bcc = bcc;
   if (htmlBody) payload.htmlBody = htmlBody;
   MailApp.sendEmail(payload);
-  Logger.log('Email sent to ' + to + ' (bcc: ' + CONFIG.BCC_EMAIL + ')');
+  Logger.log('Email sent to ' + to);
 }
 
 // ==================== HELPER FUNCTIONS ====================
@@ -2859,3 +3077,4 @@ function deleteNativeTrigger_(triggerId) {
     if (trigger.getUniqueId() === triggerId) ScriptApp.deleteTrigger(trigger);
   });
 }
+
